@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYSICS QUEST ม.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: สนุก สดใส แต่เป็นระเบียบแบบสมุดสรุปของครู
+   IDEA: สมุดสรุปฟิสิกส์ที่มีแถบสีประจำบท ปากกาเน้นข้อความสีเหลือง และการ์ดเลขกลมสีพาสเทล
+   PICTURE: แผนที่ภารกิจ 7 บทสีต่างกัน และภาพวาดสปริงกับลูกตุ้มประจำบทที่ 8
+   COLOUR: พื้นขาวนวล หมึกกรมท่า สีประจำบท (บท 8 ฟ้าน้ำทะเล) ไฮไลต์เหลือง
+   TYPE: Prompt หัวเรื่อง, Sarabun เนื้อหา */
+:root{color-scheme:light;--bg:#F5F7FB;--card:#fff;--ink:#17213A;--mute:#5B6680;--line:#E3E8F0;--hl:#FFE76A;--c:#0E8FA0;--c2:#18B6C6;--ok:#16A34A;--bad:#E11D48;--sh:0 6px 22px -12px rgba(23,33,58,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.pf{font-family:Prompt,Sarabun,sans-serif;line-height:1.2;margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--c)}
+sub,sup{line-height:0}
+.ov{text-decoration:overline}
+.hl{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 92%,transparent 92%);padding:0 .25em;border-radius:3px;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Prompt,Sarabun,sans-serif;font-weight:800;font-size:18px;white-space:nowrap;letter-spacing:.2px}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.brand .lg{width:36px;height:36px;border-radius:12px;background:conic-gradient(#0E8FA0,#2563EB,#7C3AED,#C0268F,#E46A0E,#B8860B,#178A45,#0E8FA0);display:grid;place-items:center;color:#fff;font-size:15px}
+.brand small{display:block;font:500 11px Sarabun;color:var(--mute);letter-spacing:0}
+.nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav a{white-space:nowrap;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font:500 15px Prompt,Sarabun,sans-serif}
+.nav a.on,.nav a:hover{background:#EEF2F8}
+.me{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;border-radius:999px;background:#F1F5F9;cursor:pointer;border:0}
+.me b{font:600 14px Prompt,Sarabun,sans-serif}
+.me .lv{background:var(--ink);color:#fff;border-radius:999px;padding:2px 9px;font:600 12px Prompt,Sarabun,sans-serif}
+@media(max-width:720px){.nav a.tx{display:none}.brand small{display:none}.me b{display:none}.brand{font-size:15px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home"><img src="logo.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'lg',textContent:'PQ'}))"><span>PHYSICS QUEST ม.5<small>โรงเรียนลองวิทยา</small></span></a>
+  <nav class="nav" id="nav">
+    <a href="#home" class="tx" data-s="home">แผนที่</a><a href="#ch8" class="tx" id="navCh" data-s="ch">บทที่ 8</a><a href="#arena8" id="navAr" data-s="arena">สนามฝึก</a>
+    <button class="me" id="meBtn" type="button"><b id="meName">—</b><span class="lv" id="meLv">Lv 1</span></button>
+  </nav>
+</div></header>
+
+<style>
+.login{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:30px 16px;background:radial-gradient(900px 500px at 85% 0%,#D9F3F6,transparent 60%),radial-gradient(700px 500px at 0% 100%,#EDE6FF,transparent 60%)}
+.lbox{width:min(440px,100%);background:#fff;border-radius:24px;box-shadow:var(--sh);padding:28px}
+.lbox h1{font-size:30px;font-weight:800}
+.lbox p{color:var(--mute);margin:.4em 0 1.2em}
+.fld{display:block;margin-bottom:14px}.fld span{display:block;font:500 14px Prompt,Sarabun,sans-serif;margin-bottom:6px}
+.fld input{width:100%;font-size:17px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#FBFCFE}
+.fld input:focus{outline:3px solid #BEE9EE;border-color:var(--c)}
+.big{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:600 17px Prompt,Sarabun,sans-serif;cursor:pointer}
+.big:focus-visible,.sbtn:focus-visible,.chip:focus-visible{outline:3px solid #9ADFE6;outline-offset:2px}
+.demo{margin-top:14px;padding:10px 12px;border-radius:12px;background:#FFF8D6;font-size:14px;color:#6B5600}
+.err{color:var(--bad);font-size:15px;min-height:1.4em}
+</style>
+<section id="vLogin" class="login hide"><form class="lbox" id="loginForm">
+  <h1>PHYSICS QUEST ม.5</h1>
+  <p>ฟิสิกส์ 3–4 ตามหนังสือเรียน สสวท. · โรงเรียนลองวิทยา</p>
+  <label class="fld"><span>เลขประจำตัวนักเรียน</span><input id="lId" inputmode="numeric" autocomplete="username" required></label>
+  <label class="fld"><span>รหัส PIN 4 หลัก</span><input id="lPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" required></label>
+  <div class="err" id="lErr"></div>
+  <button class="big" type="submit" id="lBtn">เข้าสู่ภารกิจ</button>
+  <div class="demo hide" id="lDemo">โหมดทดลอง: ยังไม่ได้เชื่อมกับ Google Sheet ใส่เลขอะไรก็ได้เพื่อเข้าดู คะแนนจะเก็บไว้ในเครื่องนี้เท่านั้น</div>
+</form></section>
+
+<main id="app"></main>
+
+<style>
+.foot{background:#17213A;color:#C9D2E3;margin-top:56px;padding:34px 0 40px;font-size:15px}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
+.foot h4{color:#fff;font-size:16px;margin-bottom:6px}
+.foot a{color:#8FE3EC}
+</style>
+<footer class="foot"><div class="wrap">
+  <div><h4>PHYSICS QUEST ม.5</h4>พัฒนาโดย <b style="color:#fff">ครูขจรศรี สุทธสังข์</b><br>กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี<br>โรงเรียนลองวิทยา อำเภอลอง จังหวัดแพร่ สพม.แพร่</div>
+  <div><h4>แหล่งเนื้อหา</h4>เนื้อหาเรียบเรียงตามหนังสือเรียนรายวิชาเพิ่มเติมฟิสิกส์ ม.5 เล่ม 3–4 ของ สสวท.<br>คลิปวิดีโอจาก <a href="https://proj14.ipst.ac.th/" rel="noopener">โครงการ Project 14 สสวท.</a></div>
+  <div><h4>วิธีตอบตัวเลข</h4>พิมพ์ตัวเลขอย่างเดียว เช่น 0.25 หรือ 3.2e-3 หรือ 3.2x10^-3 ใช้ π = 3.14 ได้ ระบบยอมให้คลาดเคลื่อน ±2%</div>
+</div></footer>
+
+<style>
+/* ---------- หน้าแผนที่ ---------- */
+.hero{background:#17213A;color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center;padding-top:34px;padding-bottom:34px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05}
+.hero p{color:#C9D2E3;margin:.6em 0 1.2em;max-width:34em}
+.xpb{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;max-width:420px}
+.xpb .r{display:flex;justify-content:space-between;font:500 14px Prompt,Sarabun,sans-serif;color:#DDE5F2}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#18B6C6,#FFE76A);border-radius:99px}
+.map{width:100%;height:auto;display:block}
+.map .nd{cursor:pointer}
+.map text{font-family:Prompt}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.sech{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:38px 0 14px}
+.sech h2{font-size:clamp(24px,3vw,32px)}
+.sech p{margin:0;color:var(--mute)}
+.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}
+.chc{position:relative;display:block;text-decoration:none;color:var(--ink);background:#fff;border-radius:18px;box-shadow:var(--sh);overflow:hidden;transition:transform .15s}
+.chc:hover{transform:translateY(-2px)}
+.chc .tp{background:var(--k);color:#fff;padding:16px 16px 14px;min-height:92px}
+.chc .tp small{font:500 13px Prompt,Sarabun,sans-serif;opacity:.9}
+.chc .tp h3{font-size:21px;margin-top:4px}
+.chc .bt{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.chc.lock{opacity:.62}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font:600 12px Prompt,Sarabun,sans-serif;background:#EEF2F8;color:var(--ink)}
+.pill.go{background:var(--hl)}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:12px}
+.bd{background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:var(--sh);font-size:14px}
+.bd .ic{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#EEF2F8;color:#94A3B8;font:800 20px Prompt,Sarabun,sans-serif}
+.bd.got .ic{background:var(--hl);color:#17213A}
+.bd b{display:block;font:600 15px Prompt,Sarabun,sans-serif}
+.bd.got{outline:2px solid #FFE76A}
+</style>
+
+<style>
+/* ---------- หน้าบท ---------- */
+.chhero{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;position:relative;overflow:hidden}
+.chhero .wrap{position:relative;padding-top:28px;padding-bottom:110px}
+.chhero .big1{font:800 clamp(52px,9vw,96px) Prompt;line-height:1;letter-spacing:-1px}
+.chhero .tm{display:flex;align-items:center;gap:12px;margin-top:14px}
+.chhero .tm .ms{width:64px;height:64px;border-radius:50%;background:var(--hl);color:#17213A;display:grid;place-items:center;font:800 22px Prompt,Sarabun,sans-serif}
+.chhero .tm b{font:700 28px Prompt,Sarabun,sans-serif}.chhero .tm span{display:block;font:500 14px Sarabun;opacity:.9}
+.chhero .fx{position:absolute;left:max(4vw,14px);bottom:58px;font:500 20px Prompt,Sarabun,sans-serif;opacity:.28;white-space:nowrap}
+.chhero .pic{position:absolute;right:max(4vw,14px);top:18px;width:clamp(130px,20vw,200px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);overflow:hidden}
+.chgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;margin-top:-84px;position:relative}
+@media(max-width:860px){.chgrid{grid-template-columns:1fr}.chhero .pic{width:120px;top:auto;bottom:96px}}
+.card{background:#fff;border-radius:22px;box-shadow:var(--sh);padding:22px}
+.ctag{display:inline-block;background:#FFF1D6;color:#9A5B00;border-radius:10px;padding:4px 12px;font:600 15px Prompt,Sarabun,sans-serif}
+.card h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin:10px 0 4px}
+.card .sub{color:var(--mute);font-size:15px}
+.tl{list-style:none;margin:14px 0 0;padding:0}
+.tl li a{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font:500 17px Prompt,Sarabun,sans-serif}
+.tl li:last-child a{border:0}
+.tl .no{background:#EAF7F9;color:var(--c);border-radius:8px;padding:2px 8px;font-weight:700;font-size:15px}
+.tl .ck{margin-left:auto;font-size:13px;color:var(--mute);font-family:Sarabun;white-space:nowrap}
+.cheat h3{font-size:20px}.cheat .sub{margin-bottom:12px}
+.chg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.chg2{grid-template-columns:1fr}}
+.cbx{border:1.5px solid var(--tb);border-radius:14px;overflow:hidden;background:#fff}
+.cbx .h{background:var(--tb);color:var(--tf);font:700 16px Prompt,Sarabun,sans-serif;padding:8px 12px;display:flex;gap:8px;align-items:center}
+.cbx .h i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--tf);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.cbx .b{padding:10px 12px;font-size:17px;line-height:1.9}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.mi{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:16px;text-decoration:none;color:var(--ink);display:block}
+.mi h4{font-size:17px;margin-bottom:6px}
+.mi .bar{background:#EEF2F8}.mi .bar i{background:var(--c)}
+.mi .r{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:6px}
+</style>
+
+<style>
+/* ---------- หน้าหัวข้อ ---------- */
+.thero{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff}
+.thero .wrap{padding-top:22px;padding-bottom:22px}
+.crumb{font:500 14px Prompt,Sarabun,sans-serif;opacity:.92}.crumb a{color:#fff}
+.thero h1{font-size:clamp(26px,3.6vw,40px);font-weight:800;margin-top:6px}
+.thero .core{margin-top:12px;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;max-width:720px}
+.thero .core b{color:var(--hl)}
+.tabs{position:sticky;top:60px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.tab{flex:none;border:0;background:#fff;border-radius:999px;padding:9px 16px;min-height:42px;font:600 15px Prompt,Sarabun,sans-serif;cursor:pointer;box-shadow:0 1px 0 var(--line)}
+.tab.on{background:var(--ink);color:#fff}
+.pane{padding-top:20px}
+.sec{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px}
+.sec h3{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.nb{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.sec p{margin:.5em 0}
+.eq{background:#F7F9FC;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:19px;text-align:center;line-height:2}
+.tip{background:#FFF8D6;border-radius:12px;padding:10px 14px}
+.tb{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0}
+.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.tb th{background:#F1F5F9;font:600 15px Prompt,Sarabun,sans-serif}
+.tb.sm{font-size:14px}.tb.sm td,.tb.sm th{padding:5px 8px;text-align:right}
+.ul{padding-left:1.2em}.ul li{margin:.3em 0}
+.ill{display:block;max-width:420px;width:100%;margin:6px auto}
+.ex{background:#fff;border-radius:18px;padding:18px 20px;border:2px dashed var(--c);margin-bottom:14px}
+.exh{font:700 17px Prompt,Sarabun,sans-serif;color:var(--c)}
+details summary{cursor:pointer;font:600 15px Prompt,Sarabun,sans-serif;color:var(--c);padding:8px 0;min-height:40px}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.clip{background:#fff;border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.clip .scr{aspect-ratio:16/9;background:linear-gradient(135deg,#17213A,#2A3A63);display:grid;place-items:center;position:relative}
+.clip .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.clip .play{width:66px;height:66px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center}
+.clip .play::after{content:"";border-left:20px solid var(--c);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.clip .dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:1px 8px;border-radius:6px}
+.clip .inf{padding:12px 16px}
+.clip h4{font-size:17px}
+.clip .lk{display:flex;gap:14px;font-size:14px;margin-top:6px;flex-wrap:wrap}
+.lab{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:18px;margin-bottom:18px}
+.lab h3{font-size:21px}.lab>p{color:var(--mute);margin:.3em 0 .8em}
+.simcv{position:relative;width:100%;border-radius:14px;background:#FBFCFE;border:1px solid var(--line)}
+.simcv canvas{position:absolute;inset:0;width:100%;height:100%}
+.simsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:700px){.simsplit{grid-template-columns:1fr}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:12px;align-items:end}
+.sl{display:grid;grid-template-columns:auto auto;gap:2px 10px;min-width:min(230px,100%);flex:1 1 230px}
+.sll{font:500 14px Prompt,Sarabun,sans-serif;color:var(--mute)}
+.sl output{grid-row:1;grid-column:2;justify-self:end;font:600 14px Prompt,Sarabun,sans-serif}
+.sl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--c);height:28px}
+.sl select{grid-column:1/-1;padding:8px;border-radius:10px;border:1.5px solid var(--line);font-size:16px}
+.sbtn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 15px Prompt,Sarabun,sans-serif;cursor:pointer}
+.sbtn.on{background:#EAF7F9;border-color:var(--c);color:var(--c)}
+.sbtn.pri{background:var(--c);border-color:var(--c);color:#fff}
+.sbtn:disabled{opacity:.45;cursor:default}
+.rdo{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px;padding:10px 12px;border-radius:12px;background:#F7F9FC}
+.pulse{color:#B45309;font-weight:600}
+.simtb{margin-top:10px;overflow-x:auto}
+.hint{color:var(--mute);font-size:15px}
+.res{background:#F0E9FF;border-radius:12px;padding:10px 14px}
+</style>
+
+<style>
+/* ---------- โจทย์ ---------- */
+.qc{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px}
+.qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qno{font:700 16px Prompt,Sarabun,sans-serif;color:var(--c)}
+.tagp{font:600 12px Prompt,Sarabun,sans-serif;background:#FFE8EF;color:#C0185A;border-radius:99px;padding:2px 9px}
+.tagl{font:600 12px Prompt,Sarabun,sans-serif;background:#EEF2F8;border-radius:99px;padding:2px 9px}
+.qt{font-size:18px}
+.ans{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.ans input[type=text]{flex:1 1 180px;font-size:18px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);min-height:48px}
+.ans input:focus{outline:3px solid #BEE9EE;border-color:var(--c)}
+.unit{font:600 16px Prompt,Sarabun,sans-serif;color:var(--mute)}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;cursor:pointer;font-size:17px;min-height:48px}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:#EEF2F8;display:grid;place-items:center;font:700 13px Prompt,Sarabun,sans-serif}
+.opt.sel{border-color:var(--c);background:#EAF7F9}
+.opt.ok{border-color:var(--ok);background:#E9F8EE}.opt.no{border-color:var(--bad);background:#FDECEF}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px}
+.fb.ok{background:#E9F8EE}.fb.no{background:#FDECEF}
+.fb h5{font:700 16px Prompt,Sarabun,sans-serif;margin:0 0 4px}
+.fb .sol{background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.photo{margin-top:12px;padding:12px;border-radius:12px;background:#FFF5F8;font-size:15px}
+.photo img{max-width:220px;border-radius:10px;display:block;margin-top:8px}
+.photo input{font-size:15px;max-width:100%}
+.grade{margin-top:10px;background:#F0E9FF;border-radius:12px;padding:10px 14px;font-size:15px}
+.mhead{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:16px 20px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.mhead h3{font-size:20px}
+.score{font:800 28px Prompt,Sarabun,sans-serif;color:var(--c)}
+</style>
+
+<style>
+/* ---------- สนามฝึก ---------- */
+.arena{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.arena{grid-template-columns:1fr}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 14px Prompt,Sarabun,sans-serif;cursor:pointer;min-height:40px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.st{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh)}
+.st b{display:block;font:800 24px Prompt,Sarabun,sans-serif}.st span{font-size:13px;color:var(--mute)}
+.st.fire b{color:#E46A0E}
+.side h4{font-size:17px;margin:4px 0 10px}
+.tbar{margin-bottom:10px;font-size:15px}
+.tbar .bar{background:#EEF2F8;margin-top:4px}.tbar .bar i{background:var(--c)}
+.lvup{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.next{margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(23,33,58,.5);display:grid;place-items:center;z-index:60;padding:16px}
+.mbox{background:#fff;border-radius:20px;padding:22px;width:min(420px,100%)}
+.mbox h3{font-size:20px;margin-bottom:8px}
+.mbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:70;font:500 15px Prompt,Sarabun,sans-serif;max-width:92vw}
+</style>
+
+<script src="course.js"></script>
+<script src="ch9.js"></script>
+<script src="ch10.js"></script>
+<script src="ch11.js"></script>
+<script src="ch12.js"></script>
+<script src="ch13.js"></script>
+<script src="ch14.js"></script>
+<script src="sims.js"></script>
+<script>
+{
+/* ===== ตั้งค่า: วาง URL ของ Apps Script เว็บแอป (ลงท้าย /exec) ระหว่างเครื่องหมายคำพูด ===== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwTcyH9n8ENxisunMvQsgap2j_9GeHLCbngBaCxpKkAm0SwxwimXTw-Q4Dm3eP4fVyI/exec';
+/* ======================================================================================= */
+
+const DEMO = !API_URL;
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('pq5_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return mem[k] !== undefined ? mem[k] : d; } },
+  set(k, v) { mem[k] = v; try { localStorage.setItem('pq5_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const mem = {};
+
+let me = store.get('me', null);
+let S = { subs: {}, prac: {} };            // ข้อมูลจากเซิร์ฟเวอร์ (หรือเก็บในเครื่องในโหมดทดลอง)
+let local = store.get('local_' + (me ? me.id : ''), { read: {}, sims: {} });
+let pracPending = {};                     // สถิติสนามฝึกที่ยังไม่ได้ส่ง
+let cleanup = [];
+
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function ask(title, body, okText) {
+  return new Promise(res => {
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = '<div class="mbox" role="dialog" aria-modal="true"><h3></h3><div class="mb"></div><div class="mbtns"><button class="sbtn" data-v="0" type="button">ยกเลิก</button><button class="sbtn pri" data-v="1" type="button"></button></div></div>';
+    m.querySelector('h3').textContent = title; m.querySelector('.mb').innerHTML = body; m.querySelector('[data-v="1"]').textContent = okText || 'ยืนยัน';
+    m.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b || e.target === m) { m.remove(); res(b && b.dataset.v === '1'); } });
+    document.body.appendChild(m); m.querySelector('[data-v="1"]').focus();
+  });
+}
+
+/* ---------- เชื่อมต่อเซิร์ฟเวอร์ ---------- */
+async function api(action, data) {
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action }, data)) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); return j;
+}
+function queue() { return store.get('queue_' + me.id, []); }
+async function flushQueue() {
+  if (DEMO || !me) return;
+  let q = queue(); if (!q.length) return;
+  const left = [];
+  for (const it of q) { try { await api(it.action, Object.assign({ id: me.id, pin: me.pin }, it.data)); } catch (e) { left.push(it); } }
+  store.set('queue_' + me.id, left);
+}
+async function loadProgress() {
+  if (DEMO) { S = store.get('demo_' + me.id, { subs: {}, prac: {} }); return; }
+  try { const j = await api('progress', { id: me.id, pin: me.pin }); S = { subs: j.subs || {}, prac: j.prac || {} }; store.set('cache_' + me.id, S); }
+  catch (e) { S = store.get('cache_' + me.id, { subs: {}, prac: {} }); toast('ออฟไลน์อยู่ แสดงข้อมูลล่าสุดในเครื่อง'); }
+}
+function saveDemo() { if (DEMO) store.set('demo_' + me.id, S); else store.set('cache_' + me.id, S); }
+async function sendSubmission(data) {
+  if (DEMO) return;
+  try { await api('submit', Object.assign({ id: me.id, pin: me.pin }, data)); }
+  catch (e) { const q = queue(); q.push({ action: 'submit', data }); store.set('queue_' + me.id, q); toast('ยังส่งไม่ได้ เก็บไว้ในเครื่องแล้ว ระบบจะส่งให้เองเมื่อออนไลน์'); }
+}
+async function flushPractice() {
+  const items = Object.keys(pracPending).map(t => Object.assign({ topic: t }, pracPending[t]));
+  if (!items.length) return; pracPending = {};
+  if (DEMO) return;
+  try { await api('practice', { id: me.id, pin: me.pin, items }); }
+  catch (e) { const q = queue(); q.push({ action: 'practice', data: { items } }); store.set('queue_' + me.id, q); }
+}
+setInterval(() => { flushPractice(); flushQueue(); }, 60000);
+window.addEventListener('online', flushQueue);
+window.addEventListener('pagehide', () => { flushPractice(); });
+
+/* ---------- XP เลเวล เหรียญ ---------- */
+const TITLES = ['มือใหม่หัดสั่น', 'นักแกว่ง', 'นักจับคาบ', 'นักล่าคลื่น', 'เซียนเฟส', 'ปรมาจารย์การสั่น', 'ตำนานคลื่น'];
+function stats() {
+  let mOk = 0, mDone = 0; Object.values(S.subs).forEach(s => { mDone++; if (s.ok) mOk++; });
+  let pN = 0, pOk = 0, best = 0; Object.values(S.prac).forEach(p => { pN += p.n || 0; pOk += p.ok || 0; best = Math.max(best, p.best || 0); });
+  const read = Object.keys(local.read).length, sims = Object.keys(local.sims).length;
+  const xp = mOk * 20 + pOk * 6 + read * 15 + sims * 10;
+  const lv = 1 + Math.floor(xp / 150);
+  return { mOk, mDone, pN, pOk, best, read, sims, xp, lv, into: xp % 150, title: TITLES[Math.min(TITLES.length - 1, lv - 1)] };
+}
+function badges(st) {
+  const setsDone = PQ.MISSIONS.filter(m => m.q.every((_, i) => S.subs[m.id + '-' + (i + 1)])).length;
+  const setsFull = PQ.MISSIONS.filter(m => m.q.every((_, i) => (S.subs[m.id + '-' + (i + 1)] || {}).ok)).length;
+  return [
+    ['อ่าน', 'นักอ่านตัวยง', 'อ่านจบ 4 หัวข้อ', st.read >= 4],
+    ['แล็บ', 'นักทดลอง', 'เปิดแล็บ 5 ตัว', st.sims >= 5],
+    ['1', 'ภารกิจแรก', 'ทำภารกิจครบ 1 ชุด', setsDone >= 1],
+    ['10', 'ไฟลุก', 'ถูกติดกัน 10 ข้อ', st.best >= 10],
+    ['100', 'ขยันฝึก', 'ฝึกครบ 100 ข้อ', st.pN >= 100],
+    ['★', 'เต็มทุกภารกิจ', 'ภารกิจได้เต็ม 5 ชุด', setsFull >= 5]
+  ];
+}
+function paintMe() { const st = stats(); $('#meName').textContent = me ? me.name : '—'; $('#meLv').textContent = 'Lv ' + st.lv; }
+
+/* ---------- ส่วนประกอบ ---------- */
+function setChapterColors(ch) { document.documentElement.style.setProperty('--c', ch.c); document.documentElement.style.setProperty('--c2', ch.c2); }
+function clipCard(c) {
+  return '<article class="clip"><div class="scr" data-yt="' + c.yt + '"><button class="play" type="button" aria-label="เล่นคลิป ' + esc(c.t) + '"></button><span class="dur">' + c.d + '</span></div><div class="inf"><h4>' + esc(c.t) + '</h4><div class="lk"><a href="https://youtu.be/' + c.yt + '" target="_blank" rel="noopener">เปิดใน YouTube</a><a href="' + c.url + '" target="_blank" rel="noopener">หน้าคลิปใน Project 14</a></div></div></article>';
+}
+function bindClips(root) {
+  root.querySelectorAll('.scr[data-yt] .play').forEach(b => b.addEventListener('click', () => {
+    const s = b.parentElement; s.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + s.dataset.yt + '?autoplay=1&rel=0" title="คลิป Project 14" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  }));
+}
+const KEYS = ['ก', 'ข', 'ค', 'ง'];
+function qBody(q) {
+  return '<div class="qt">' + q.q + '</div>' + (q.type === 'mcq'
+    ? '<div class="opts">' + q.opts.map((o, i) => '<button type="button" class="opt" data-i="' + i + '"><span class="k">' + KEYS[i] + '</span><span>' + o + '</span></button>').join('') + '</div>'
+    : '<div class="ans"><input type="text" inputmode="decimal" autocomplete="off" placeholder="พิมพ์ตัวเลข" aria-label="คำตอบ"><span class="unit">' + q.u + '</span></div>');
+}
+function feedback(q, ok, given) {
+  const ans = q.type === 'mcq' ? KEYS[q.c] + '. ' + q.opts[q.c] : PQ.fmt(q.a) + ' ' + q.u;
+  return '<div class="fb ' + (ok ? 'ok' : 'no') + '"><h5>' + (ok ? 'ถูกต้อง!' : 'ยังไม่ถูก') + '</h5>' + (ok ? '' : 'คำตอบที่ถูกคือ <b>' + ans + '</b>' + (given != null && given !== '' ? ' (ตอบไว้ ' + esc(given) + ')' : '')) + '<div class="sol">' + q.sol + '</div></div>';
+}
+function wireOpts(card, onPick) {
+  card.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => { if (b.disabled) return; card.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); onPick && onPick(+b.dataset.i); }));
+}
+function markOpts(card, q, pick) { card.querySelectorAll('.opt').forEach(b => { b.disabled = true; const i = +b.dataset.i; if (i === q.c) b.classList.add('ok'); else if (i === pick) b.classList.add('no'); }); }
+function resizeImage(file) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader(); fr.onerror = rej;
+    fr.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => { const mx = 1280, s = Math.min(1, mx / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.72)); }; im.src = fr.result; };
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- ภารกิจ ---------- */
+function renderMission(box, mid) {
+  const m = PQ.mission(mid), qs = PQ.buildMission(mid, me.id);
+  const done = qs.filter(q => S.subs[q.qid]).length, ok = qs.filter(q => (S.subs[q.qid] || {}).ok).length;
+  box.innerHTML = '<div class="mhead"><div><h3>' + esc(m.title) + '</h3><div class="hint">ส่งได้ข้อละ 1 ครั้ง ตัวเลขในโจทย์ของแต่ละคนไม่เหมือนกัน ข้อที่มีป้าย “แนบวิธีทำ” ต้องถ่ายรูปวิธีคิดส่งด้วย</div></div><div class="score">' + ok + '/' + qs.length + '</div></div><div class="qs"></div>';
+  const wrap = box.querySelector('.qs');
+  qs.forEach(q => {
+    const card = document.createElement('div'); card.className = 'qc';
+    const sub = S.subs[q.qid];
+    card.innerHTML = '<div class="qh"><span class="qno">ข้อ ' + q.no + '</span>' + (q.photo ? '<span class="tagp">แนบวิธีทำ</span>' : '') + '</div>' + qBody(q) +
+      (q.photo && !sub ? '<div class="photo">ถ่ายรูปหรือเลือกรูปวิธีทำ (เขียนสิ่งที่โจทย์กำหนด สูตร การแทนค่า และคำตอบพร้อมหน่วย)<br><input type="file" accept="image/*"><img alt="" class="hide"></div>' : '') +
+      (sub ? '' : '<div class="next"><button class="sbtn pri" type="button">ส่งคำตอบ</button></div>') + '<div class="out"></div>';
+    wrap.appendChild(card);
+    let pick = null, photo = null;
+    if (q.type === 'mcq') wireOpts(card, i => { pick = i; });
+    if (sub) {
+      if (q.type === 'mcq') markOpts(card, q, +sub.ans); else { const inp = card.querySelector('input[type=text]'); inp.value = sub.ans; inp.disabled = true; }
+      card.querySelector('.out').innerHTML = feedback(q, sub.ok, sub.ans) + (q.photo ? (sub.rub != null && sub.rub !== '' ? '<div class="grade">ครูตรวจวิธีทำแล้ว ได้ <b>' + esc(sub.rub) + '/4</b>' + (sub.fb ? '<br>คำแนะนำ: ' + esc(sub.fb) : '') + '</div>' : '<div class="grade">ส่งรูปวิธีทำแล้ว รอครูตรวจ</div>') : '');
+      return;
+    }
+    const fi = card.querySelector('input[type=file]');
+    if (fi) fi.addEventListener('change', async () => { if (!fi.files[0]) return; try { photo = await resizeImage(fi.files[0]); const im = card.querySelector('.photo img'); im.src = photo; im.classList.remove('hide'); } catch (e) { toast('เปิดรูปไม่ได้ ลองเลือกรูปใหม่'); } });
+    card.querySelector('.next button').addEventListener('click', async () => {
+      let given;
+      if (q.type === 'mcq') { if (pick == null) return toast('เลือกคำตอบก่อน'); given = pick; }
+      else { given = card.querySelector('input[type=text]').value.trim(); if (PQ.check(q, given) === null) return toast('พิมพ์เป็นตัวเลข เช่น 0.25 หรือ 3.2e-3'); }
+      if (q.photo && !photo) return toast('แนบรูปวิธีทำก่อนส่ง');
+      const okGo = await ask('ส่งคำตอบข้อ ' + q.no + '?', 'ส่งแล้วแก้ไม่ได้ และจะเห็นเฉลยทันที<br>คำตอบ: <b>' + (q.type === 'mcq' ? KEYS[given] : esc(given) + ' ' + q.u) + '</b>', 'ส่งเลย');
+      if (!okGo) return;
+      const ok = PQ.check(q, given) === true;
+      S.subs[q.qid] = { ans: String(given), ok, rub: '', fb: '' }; saveDemo();
+      sendSubmission({ setId: mid, qid: q.qid, answer: String(given), correct: ok, photo: photo || '' });
+      toast(ok ? '+20 XP ถูกต้อง!' : 'ส่งแล้ว ดูวิธีทำด้านล่าง'); paintMe(); renderMission(box, mid);
+      setTimeout(() => { const c = box.querySelectorAll('.qc')[q.no - 1]; c && c.scrollIntoView({ block: 'center' }); }, 30);
+    });
+  });
+}
+
+/* ---------- สนามฝึกไม่จำกัด ---------- */
+function renderArena(box, fixedTopic, chN) {
+  const chTopics = () => PQ.TOPICS.filter(t => t.ch === chN);
+  let topic = fixedTopic || store.get('arTopic' + chN, 'ch' + chN), lvSel = store.get('arLv', 'auto');
+  if (!fixedTopic && topic !== 'ch' + chN && !chTopics().some(t => t.id === topic)) topic = 'ch' + chN;
+  const lvKey = () => 'auto_' + topic;
+  let autoLv = store.get(lvKey(), 1), streak = 0, cur = null, answered = false, pick = null;
+  box.innerHTML = '<div class="arena"><div><div class="ach"></div><div class="stk"><div class="st"><b class="sN">0</b><span>ทำแล้ว (บทนี้)</span></div><div class="st"><b class="sO">0</b><span>ถูก</span></div><div class="st fire"><b class="sS">0</b><span>ถูกติดกัน</span></div><div class="st"><b class="sL">1</b><span>ระดับ</span></div></div><div class="qbox"></div></div><aside class="side"></aside></div>';
+  const ach = box.querySelector('.ach');
+  function chips() {
+    const openChs = PQ.CHAPTERS.filter(c => c.open);
+    ach.innerHTML = (fixedTopic ? '' : (openChs.length > 1 ? '<div class="chips" role="group" aria-label="บท">' + openChs.map(c => '<button class="chip' + (c.n === chN ? ' on' : '') + '" data-c="' + c.n + '" type="button">บทที่ ' + c.n + '</button>').join('') + '</div>' : '') +
+      '<div class="chips" role="group" aria-label="หัวข้อ">' + [['ch' + chN, 'ทั้งบท']].concat(chTopics().map(t => [t.id, t.no + ' ' + t.short])).map(([k, l]) => '<button class="chip' + (k === topic ? ' on' : '') + '" data-t="' + k + '" type="button">' + l + '</button>').join('') + '</div>') +
+      '<div class="chips" role="group" aria-label="ระดับ">' + [['auto', 'ปรับระดับอัตโนมัติ'], ['1', 'ระดับ 1 พื้นฐาน'], ['2', 'ระดับ 2 ประยุกต์'], ['3', 'ระดับ 3 ท้าทาย']].map(([k, l]) => '<button class="chip' + (k === lvSel ? ' on' : '') + '" data-l="' + k + '" type="button">' + l + '</button>').join('') + '</div>';
+    ach.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { location.hash = 'arena' + b.dataset.c; }));
+    ach.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { topic = b.dataset.t; store.set('arTopic' + chN, topic); autoLv = store.get(lvKey(), 1); chips(); nextQ(); }));
+    ach.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => { lvSel = b.dataset.l; store.set('arLv', lvSel); chips(); nextQ(); }));
+  }
+  function curLv() { return lvSel === 'auto' ? autoLv : +lvSel; }
+  function side() {
+    const st = stats();
+    const s = box.querySelector('.side');
+    s.innerHTML = '<div class="card"><h4>ความแม่นรายหัวข้อ บทที่ ' + chN + '</h4>' + chTopics().map(t => { const p = S.prac[t.id] || {}; const pc = p.n ? Math.round(100 * p.ok / p.n) : 0; return '<div class="tbar">' + t.no + ' ' + t.short + ' <span class="hint">· ' + (p.n || 0) + ' ข้อ · ถูก ' + pc + '%</span><div class="bar"><i style="width:' + pc + '%"></i></div></div>'; }).join('') +
+      '<p class="hint">ถูกติดกันสูงสุด <b>' + st.best + '</b> ข้อ · XP จากสนามฝึกทั้งหมด ' + st.pOk * 6 + '</p></div>' +
+      ((PQ.PCLIPS[chN] || []).length ? '<div class="card" style="margin-top:14px"><h4>คลิปโจทย์ฝึกทักษะ บทที่ ' + chN + '</h4><div class="clips">' + PQ.PCLIPS[chN].map(clipCard).join('') + '</div></div>' : '');
+    bindClips(s);
+    const tot = chTopics().reduce((a, t) => { const p = S.prac[t.id] || {}; return [a[0] + (p.n || 0), a[1] + (p.ok || 0)]; }, [0, 0]);
+    box.querySelector('.sN').textContent = tot[0]; box.querySelector('.sO').textContent = tot[1]; box.querySelector('.sS').textContent = streak; box.querySelector('.sL').textContent = curLv();
+  }
+  function nextQ() {
+    const pool = PQ.pool(topic, curLv()); const gid = pool[Math.floor(Math.random() * pool.length)];
+    cur = PQ.make(gid, (Math.random() * 4294967295) >>> 0); answered = false; pick = null;
+    const qb = box.querySelector('.qbox');
+    qb.innerHTML = '<div class="qc"><div class="qh"><span class="qno">' + (PQ.topic(cur.t) || {}).no + '</span><span class="tagl">' + (cur.lv ? 'ระดับ ' + cur.lv : 'แนวคิด') + '</span>' + (cur.lv ? '<span class="tagl">' + PQ.GENS[gid].name + '</span>' : '') + '</div>' + qBody(cur) + '<div class="next"><button class="sbtn pri" type="button">ตรวจคำตอบ</button></div><div class="out"></div></div>';
+    const card = qb.querySelector('.qc'), b = card.querySelector('.next button');
+    if (cur.type === 'mcq') wireOpts(card, i => { pick = i; });
+    const inp = card.querySelector('input[type=text]'); if (inp) { inp.addEventListener('keydown', e => { if (e.key === 'Enter') b.click(); }); setTimeout(() => inp.focus({ preventScroll: true }), 30); }
+    b.addEventListener('click', () => {
+      if (answered) return nextQ();
+      let given, ok;
+      if (cur.type === 'mcq') { if (pick == null) return toast('เลือกคำตอบก่อน'); given = pick; ok = cur.c === pick; markOpts(card, cur, pick); }
+      else { given = inp.value.trim(); const r = PQ.check(cur, given); if (r === null) return toast('พิมพ์เป็นตัวเลข เช่น 0.25 หรือ 3.2e-3'); ok = r; inp.disabled = true; }
+      answered = true;
+      const t = cur.t; const p = S.prac[t] || (S.prac[t] = { n: 0, ok: 0, best: 0 }); const pp = pracPending[t] || (pracPending[t] = { n: 0, ok: 0, best: 0 });
+      p.n++; pp.n++;
+      if (ok) { p.ok++; pp.ok++; streak++; } else streak = 0;
+      p.best = Math.max(p.best || 0, streak); pp.best = Math.max(pp.best, p.best);
+      if (lvSel === 'auto') {
+        const h = store.get('hist_' + topic, []); h.push(ok ? 1 : 0); while (h.length > 5) h.shift(); store.set('hist_' + topic, h);
+        if (h.length >= 4 && h.slice(-4).every(Boolean) && autoLv < 3) { autoLv++; store.set(lvKey(), autoLv); store.set('hist_' + topic, []); toast('เก่งมาก! ขยับขึ้นระดับ ' + autoLv); }
+        else if (h.length >= 3 && h.slice(-3).every(x => !x) && autoLv > 1) { autoLv--; store.set(lvKey(), autoLv); store.set('hist_' + topic, []); toast('ลดลงมาระดับ ' + autoLv + ' ทบทวนพื้นฐานก่อนนะ'); }
+      }
+      saveDemo();
+      const n = Object.values(pracPending).reduce((a, x) => a + x.n, 0); if (n >= 10) flushPractice();
+      card.querySelector('.out').innerHTML = feedback(cur, ok, cur.type === 'mcq' ? KEYS[given] : given);
+      b.textContent = 'ข้อต่อไป →'; b.focus({ preventScroll: true });
+      side(); paintMe();
+    });
+    side();
+  }
+  chips(); nextQ();
+  cleanup.push(() => flushPractice());
+}
+
+/* ---------- หน้าต่าง ๆ ---------- */
+const chap = n => PQ.CHAPTERS.find(c => c.n === n);
+const misOf = n => PQ.MISSIONS.filter(m => m.ch === n);
+function vHome() {
+  setChapterColors(PQ.CHAPTERS[0]);
+  const st = stats();
+  const pts = [[60, 210], [170, 120], [290, 190], [400, 95], [515, 175], [620, 85], [705, 170]];
+  const path = 'M' + pts.map(p => p.join(' ')).join(' L');
+  const map = '<svg class="map" viewBox="0 0 760 270" role="img" aria-label="แผนที่ภารกิจ 7 บท"><path d="' + path + '" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>' +
+    PQ.CHAPTERS.map((c, i) => { const [x, y] = pts[i]; return '<g class="nd" data-n="' + c.n + '" tabindex="0"><circle cx="' + x + '" cy="' + (y + 6) + '" r="40" fill="rgba(0,0,0,.25)"/><circle cx="' + x + '" cy="' + y + '" r="40" fill="' + c.c + '"' + (c.open ? '' : ' opacity=".55"') + '/><circle cx="' + (x - 12) + '" cy="' + (y - 14) + '" r="11" fill="rgba(255,255,255,.28)"/><text x="' + x + '" y="' + (y + 9) + '" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">' + c.n + '</text>' + (c.open ? '<circle cx="' + (x + 30) + '" cy="' + (y - 30) + '" r="12" fill="#FFE76A"/><text x="' + (x + 30) + '" y="' + (y - 25) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#17213A">▶</text>' : '') + '<text x="' + x + '" y="' + (y + 64) + '" text-anchor="middle" font-size="14" font-weight="500" fill="#DDE5F2">' + (c.n === 8 ? 'SHM' : c.title) + '</text></g>'; }).join('') + '</svg>';
+  const card = c => '<a class="chc' + (c.open ? '' : ' lock') + '" style="--k:' + c.c + '" href="' + (c.open ? '#ch' + c.n : '#home') + '"' + (c.open ? '' : ' data-lock="1"') + '><div class="tp"><small>บทที่ ' + c.n + ' · ' + c.subj + '</small><h3>' + c.title + '</h3></div><div class="bt"><span>' + c.en + '</span>' + (c.open ? '<span class="pill go">เริ่มเลย</span>' : '<span class="pill">เร็ว ๆ นี้</span>') + '</div></a>';
+  app.innerHTML = '<section class="hero"><div class="wrap"><div><h1>PHYSICS QUEST ม.5</h1><p>เรียนฟิสิกส์ 3–4 ตามหนังสือเรียน สสวท. ดูคลิป Project 14 ทดลองในแล็บจำลอง ทำภารกิจเก็บคะแนน และฝึกโจทย์ได้ไม่จำกัด</p>' +
+    '<div class="xpb"><div class="r"><span>Lv ' + st.lv + ' · ' + st.title + '</span><span>' + st.xp + ' XP</span></div><div class="bar"><i style="width:' + (st.into / 150 * 100) + '%"></i></div><div class="r" style="margin-top:8px"><span>ภารกิจ ' + st.mDone + '/' + PQ.missionTotal() + ' ข้อ</span><span>สนามฝึก ' + st.pN + ' ข้อ</span></div></div></div><div>' + map + '</div></div></section>' +
+    '<div class="wrap"><div class="sech"><div><h2>ฟิสิกส์ 3 · เทอม 1</h2><p>หนังสือเรียน สสวท. เล่ม 3 บทที่ 8–11</p></div></div><div class="chg">' + PQ.CHAPTERS.filter(c => c.book === 3).map(card).join('') + '</div>' +
+    '<div class="sech"><div><h2>ฟิสิกส์ 4 · เทอม 2</h2><p>หนังสือเรียน สสวท. เล่ม 4 บทที่ 12–14</p></div></div><div class="chg">' + PQ.CHAPTERS.filter(c => c.book === 4).map(card).join('') + '</div>' +
+    '<div class="sech"><div><h2>เหรียญตรา</h2><p>สะสมจากการอ่าน ทดลอง ทำภารกิจ และฝึกโจทย์</p></div></div><div class="bdg">' + badges(st).map(b => '<div class="bd' + (b[3] ? ' got' : '') + '"><div class="ic">' + b[0] + '</div><b>' + b[1] + '</b>' + b[2] + '</div>').join('') + '</div></div>';
+  app.querySelectorAll('.map .nd').forEach(g => { const go = () => { const c = chap(+g.dataset.n); if (c.open) location.hash = 'ch' + c.n; else toast('บทที่ ' + c.n + ' ' + c.title + ' กำลังจะเปิดเร็ว ๆ นี้'); }; g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); });
+  app.querySelectorAll('[data-lock]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast('บทนี้กำลังจะเปิดเร็ว ๆ นี้'); }));
+}
+
+const HEROPIC = {
+  8: '<svg viewBox="0 0 200 200" role="img" aria-label="ภาพลูกตุ้มและมวลติดสปริง"><rect width="200" height="200" fill="#E8F8FA"/><circle cx="150" cy="40" r="22" fill="#FFE76A"/><line x1="40" y1="30" x2="120" y2="30" stroke="#17213A" stroke-width="5" stroke-linecap="round"/><line x1="80" y1="30" x2="112" y2="122" stroke="#17213A" stroke-width="2"/><circle cx="112" cy="122" r="16" fill="#E46A0E"/><circle cx="107" cy="117" r="5" fill="rgba(255,255,255,.5)"/><path d="M80 30 L80 140" stroke="#94A3B8" stroke-dasharray="4 5"/><path d="M80 70 A40 40 0 0 0 94 68" fill="none" stroke="#0E8FA0" stroke-width="3"/><rect x="16" y="160" width="10" height="34" fill="#94A3B8"/><polyline points="26,177 36,177 42,167 52,187 62,167 72,187 82,167 92,187 98,177 108,177" fill="none" stroke="#0E8FA0" stroke-width="4" stroke-linejoin="round"/><rect x="108" y="160" width="36" height="34" rx="6" fill="#18B6C6"/><line x1="10" y1="194" x2="196" y2="194" stroke="#17213A" stroke-width="3"/><path d="M152 168 l22 0" stroke="#E11D48" stroke-width="4"/><path d="M174 162 l10 6 -10 6z" fill="#E11D48"/></svg>',
+  10: '<svg viewBox="0 0 200 200" role="img" aria-label="ภาพแสงผ่านสลิตคู่ไปเกิดแถบบนฉาก"><rect width="200" height="200" fill="#F0E9FF"/><path d="M0 100 L70 100" stroke="#E11D48" stroke-width="8"/><rect x="70" y="30" width="8" height="60" fill="#17213A"/><rect x="70" y="96" width="8" height="8" fill="#17213A"/><rect x="70" y="110" width="8" height="60" fill="#17213A"/><g fill="none" stroke="#E11D48" stroke-width="2" opacity=".55"><path d="M78 93 a20 20 0 0 1 0 0 M78 93 m0 -14 a14 14 0 0 1 0 28"/><circle cx="78" cy="93" r="28"/><circle cx="78" cy="107" r="28"/><circle cx="78" cy="93" r="50"/><circle cx="78" cy="107" r="50"/></g><rect x="150" y="20" width="34" height="160" fill="#17213A"/><g fill="#F43F5E"><rect x="150" y="92" width="34" height="16"/><rect x="150" y="66" width="34" height="12" opacity=".8"/><rect x="150" y="122" width="34" height="12" opacity=".8"/><rect x="150" y="42" width="34" height="9" opacity=".55"/><rect x="150" y="149" width="34" height="9" opacity=".55"/></g><circle cx="40" cy="40" r="16" fill="#FFE76A"/></svg>',
+  11: '<svg viewBox="0 0 200 200" role="img" aria-label="ภาพแสงผ่านเลนส์นูนไปรวมที่จุดโฟกัส"><rect width="200" height="200" fill="#FFEFE2"/><line x1="0" y1="100" x2="200" y2="100" stroke="#94A3B8" stroke-dasharray="4 4"/><ellipse cx="96" cy="100" rx="12" ry="62" fill="#BFDBFE" stroke="#2563EB" stroke-width="3"/><g stroke="#E11D48" stroke-width="3" fill="none"><path d="M10 60 L96 60 L156 100"/><path d="M10 80 L96 80 L156 100"/><path d="M10 120 L96 120 L156 100"/><path d="M10 140 L96 140 L156 100"/><path d="M156 100 L196 127"/><path d="M156 100 L196 73"/></g><circle cx="156" cy="100" r="6" fill="#E46A0E"/><text x="150" y="124" font-size="16" font-weight="700" fill="#17213A">F</text><circle cx="40" cy="34" r="16" fill="#FFE76A"/></svg>',
+  12: '<svg viewBox="0 0 200 200" role="img" aria-label="ภาพลำโพงกับคลื่นเสียง"><rect width="200" height="200" fill="#FCE7F3"/><rect x="26" y="74" width="26" height="52" rx="4" fill="#17213A"/><path d="M52 78 L84 52 L84 148 L52 122Z" fill="#334155"/><g fill="none" stroke="#C0268F" stroke-width="5" stroke-linecap="round"><path d="M100 76 a34 34 0 0 1 0 48"/><path d="M120 60 a56 56 0 0 1 0 80"/><path d="M140 44 a80 80 0 0 1 0 112"/></g><circle cx="160" cy="34" r="14" fill="#FFE76A"/></svg>',
+  13: '<svg viewBox="0 0 200 200" role="img" aria-label="ภาพประจุบวกและลบกับเส้นสนามไฟฟ้า"><rect width="200" height="200" fill="#FEF3C7"/><g fill="none" stroke="#B8860B" stroke-width="2.5"><path d="M70 100 L130 100"/><path d="M70 100 C 90 70, 110 70, 130 100"/><path d="M70 100 C 90 130, 110 130, 130 100"/><path d="M70 100 C 85 40, 115 40, 130 100"/><path d="M70 100 C 85 160, 115 160, 130 100"/><path d="M70 100 C 40 60, 20 40, 8 30"/><path d="M130 100 C 160 60, 180 40, 192 30"/></g><circle cx="66" cy="100" r="20" fill="#E11D48"/><circle cx="134" cy="100" r="20" fill="#2563EB"/><text x="66" y="108" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">+</text><text x="134" y="108" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">−</text><path d="M150 20 l-14 26 h12 l-10 24" stroke="#FFE76A" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>',
+  14: '<svg viewBox="0 0 200 200" role="img" aria-label="ภาพวงจรไฟฟ้ากับหลอดไฟและแบตเตอรี่"><rect width="200" height="200" fill="#DCFCE7"/><circle cx="100" cy="70" r="46" fill="rgba(255,214,0,.35)"/><circle cx="100" cy="70" r="24" fill="#FDE68A" stroke="#17213A" stroke-width="3"/><path d="M90 76 l4 -12 l6 12 l6 -12 l4 12" stroke="#17213A" stroke-width="2.5" fill="none"/><rect x="90" y="92" width="20" height="12" fill="#64748B"/><path d="M90 98 H40 V160 H80 M120 160 H160 V98 H110" stroke="#178A45" stroke-width="5" fill="none"/><rect x="80" y="146" width="40" height="28" rx="3" fill="#17213A"/><rect x="120" y="154" width="6" height="12" fill="#178A45"/><text x="92" y="166" font-size="12" font-weight="700" fill="#fff">+ −</text></svg>',
+  9: '<svg viewBox="0 0 200 200" role="img" aria-label="ภาพคลื่นน้ำและคลื่นวงกลม"><rect width="200" height="200" fill="#E7F0FF"/><circle cx="62" cy="62" r="10" fill="#2563EB"/><circle cx="62" cy="62" r="24" fill="none" stroke="#2563EB" stroke-width="3" opacity=".8"/><circle cx="62" cy="62" r="40" fill="none" stroke="#2563EB" stroke-width="3" opacity=".55"/><circle cx="62" cy="62" r="56" fill="none" stroke="#2563EB" stroke-width="3" opacity=".3"/><circle cx="160" cy="44" r="18" fill="#FFE76A"/><path d="M0 140 C 25 110, 50 110, 75 140 S 125 170, 150 140 S 190 110, 200 125 L200 200 L0 200Z" fill="#4F86F7"/><path d="M0 160 C 25 135, 50 135, 75 160 S 125 185, 150 160 S 190 135, 200 148 L200 200 L0 200Z" fill="#2563EB"/><circle cx="112" cy="150" r="7" fill="#E46A0E"/><path d="M112 128 v-14 M106 120 l6 -8 6 8" stroke="#E11D48" stroke-width="3" fill="none"/></svg>'
+};
+function topicProg(t) {
+  const m = PQ.MISSIONS.find(x => x.t === t.id); const n = m.q.length, d = m.q.filter((_, i) => S.subs[m.id + '-' + (i + 1)]).length;
+  return { n, d, read: !!local.read[t.id] };
+}
+function vChapter(n) {
+  const CH = chap(n); setChapterColors(CH); store.set('lastCh', n);
+  const tps = PQ.TOPICS.filter(t => t.ch === n), ms = misOf(n);
+  app.innerHTML = '<section class="chhero"><div class="wrap"><div class="big1">ฟิสิกส์</div><div class="tm"><div class="ms">ม.5</div><div><b>เทอม ' + CH.term + '</b><span>' + CH.subj + ' (' + (CH.book === 3 ? 'ว30203' : 'ว30204') + ') · หนังสือ สสวท. เล่ม ' + CH.book + '</span></div></div><div class="fx">' + (CH.fx || '') + '</div><div class="pic">' + (HEROPIC[n] || '') + '</div></div></section>' +
+    '<div class="wrap"><div class="chgrid"><div class="card"><span class="ctag">บทที่ ' + n + '</span><h2>' + CH.title + '</h2><div class="sub">สรุปทั้งบทใน ' + tps.length + ' หัวข้อ · กดเข้าไปเรียนทีละหัวข้อ</div><ul class="tl">' +
+    tps.map(t => { const p = topicProg(t); return '<li><a href="#t' + t.id + '"><span class="no">' + t.no + '</span><span>' + t.title + '</span><span class="ck">' + (p.read ? '✓ อ่านแล้ว · ' : '') + 'ภารกิจ ' + p.d + '/' + p.n + '</span></a></li>'; }).join('') +
+    '</ul></div><div class="card cheat"><h3>สรุปทั้งบทใน 1 หน้า</h3><div class="sub">สูตรและแก่นของเรื่องที่ต้องจำ</div><div class="chg2">' +
+    (PQ.CHEATS[n] || []).map((c, i) => { const t = PQ.TONES[i]; return '<div class="cbx" style="--tb:' + t.bg + ';--tf:' + t.fg + '"><div class="h"><i>' + (i + 1) + '</i>' + c[0] + '</div><div class="b">' + c[1] + '<br><span class="hl">' + c[2] + '</span></div></div>'; }).join('') +
+    '</div></div></div>' +
+    '<div class="sech"><div><h2>ภารกิจเก็บคะแนน</h2><p>' + ms.length + ' ชุด รวม ' + PQ.missionTotal(n) + ' ข้อ ครูเห็นคะแนนทุกข้อ</p></div></div><div class="mlist">' +
+    ms.map(m => { const q = m.q.length, d = m.q.filter((_, i) => S.subs[m.id + '-' + (i + 1)]).length, ok = m.q.filter((_, i) => (S.subs[m.id + '-' + (i + 1)] || {}).ok).length; return '<a class="mi" href="' + (m.t.indexOf('ch') === 0 ? '#' + m.id : '#t' + m.t + '-mission') + '"><h4>' + m.title + '</h4><div class="bar"><i style="width:' + (d / q * 100) + '%"></i></div><div class="r"><span>ทำแล้ว ' + d + '/' + q + '</span><span>ถูก ' + ok + '</span></div></a>'; }).join('') +
+    '</div><div class="sech"><div><h2>สนามฝึกไม่จำกัดข้อ</h2><p>โจทย์ใหม่ทุกครั้ง รู้ผลทันทีพร้อมวิธีทำ ระดับขยับขึ้นเองเมื่อทำถูกติดกัน</p></div><a class="sbtn pri" style="display:inline-grid;place-items:center;text-decoration:none" href="#arena' + n + '">เข้าสนามฝึก</a></div></div>';
+}
+
+function vTopic(id, tab) {
+  const t = PQ.topic(id); const CH = chap(t.ch); setChapterColors(CH); store.set('lastCh', t.ch);
+  tab = tab || 'learn';
+  const TABS = [['learn', 'เรียน'], ['clip', 'คลิป Project 14'], ['lab', 'แล็บจำลอง'], ['mission', 'ภารกิจ'], ['practice', 'ฝึกไม่จำกัด']];
+  app.innerHTML = '<section class="thero"><div class="wrap"><div class="crumb"><a href="#ch' + t.ch + '">บทที่ ' + t.ch + '</a> › หัวข้อ ' + t.no + '</div><h1>' + t.no + ' ' + t.title + '</h1><div class="core"><b>แก่นของเรื่อง</b> · ' + t.core + '</div></div></section>' +
+    '<div class="tabs"><div class="wrap" role="tablist">' + TABS.map(([k, l]) => '<button class="tab' + (k === tab ? ' on' : '') + '" role="tab" data-k="' + k + '" type="button">' + l + '</button>').join('') + '</div></div><div class="wrap pane" id="pane"></div>';
+  app.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#t' + id + (b.dataset.k === 'learn' ? '' : '-' + b.dataset.k)); route(); }));
+  const pane = $('#pane');
+  if (tab === 'learn') {
+    pane.innerHTML = t.html + '<div class="next" style="display:flex;gap:10px;flex-wrap:wrap"><button class="sbtn pri" id="doneRead" type="button">' + (local.read[id] ? '✓ อ่านแล้ว' : 'อ่านจบแล้ว รับ 15 XP') + '</button><a class="sbtn" style="display:inline-grid;place-items:center;text-decoration:none" href="#t' + id + '-lab">ไปที่แล็บจำลอง →</a></div>';
+    $('#doneRead').addEventListener('click', () => { if (!local.read[id]) { local.read[id] = 1; store.set('local_' + me.id, local); toast('+15 XP'); paintMe(); } $('#doneRead').textContent = '✓ อ่านแล้ว'; });
+  } else if (tab === 'clip') {
+    pane.innerHTML = '<div class="clips">' + t.clips.map(clipCard).join('') + '</div><p class="hint" style="margin-top:12px">คลิปเป็นของโครงการ Project 14 สสวท. กดปุ่มเล่นเพื่อดูในหน้านี้ หรือเปิดใน YouTube</p>';
+    bindClips(pane);
+  } else if (tab === 'lab') {
+    t.labs.forEach(l => {
+      const d = document.createElement('div'); d.className = 'lab'; d.innerHTML = '<h3>' + l.title + '</h3><p>' + l.desc + '</p>'; pane.appendChild(d);
+      cleanup.push(PQSIM[l.id](d, l.opt));
+      const key = l.key || l.id;
+      if (!local.sims[key]) { local.sims[key] = 1; store.set('local_' + me.id, local); paintMe(); }
+    });
+  } else if (tab === 'mission') {
+    renderMission(pane, 'm' + id);
+  } else if (tab === 'practice') {
+    renderArena(pane, id, t.ch);
+  }
+}
+function vMission(mid) {
+  const m = PQ.mission(mid); setChapterColors(chap(m.ch));
+  app.innerHTML = '<section class="thero"><div class="wrap"><div class="crumb"><a href="#ch' + m.ch + '">บทที่ ' + m.ch + '</a> › ภารกิจท้ายบท</div><h1>ภารกิจท้ายบทที่ ' + m.ch + '</h1><div class="core"><b>แก่นของเรื่อง</b> · รวมโจทย์ข้ามหัวข้อ ใช้หลายสูตรในข้อเดียว</div></div></section><div class="wrap pane" id="pane"></div>';
+  renderMission($('#pane'), mid);
+}
+function vArena(n) {
+  setChapterColors(chap(n)); store.set('lastCh', n);
+  app.innerHTML = '<section class="thero"><div class="wrap"><div class="crumb"><a href="#ch' + n + '">บทที่ ' + n + '</a> › สนามฝึก</div><h1>สนามฝึกไม่จำกัดข้อ · บทที่ ' + n + '</h1><div class="core"><b>วิธีเล่น</b> · ถูกติดกัน 4 ข้อ ระดับขยับขึ้น ผิดติดกัน 3 ข้อ ระดับลดลง ทุกข้อมีวิธีทำให้ดูหลังตอบ</div></div></section><div class="wrap pane" id="pane"></div>';
+  renderArena($('#pane'), null, n);
+}
+function vMe() {
+  const st = stats();
+  app.innerHTML = '<div class="wrap pane"><div class="card" style="margin-top:20px"><h2 style="font-size:28px">' + esc(me.name) + '</h2><div class="sub">' + esc(me.room || '') + (me.no ? ' เลขที่ ' + esc(me.no) : '') + ' · เลขประจำตัว ' + esc(me.id) + '</div>' +
+    '<div class="stk" style="margin-top:16px"><div class="st"><b>' + st.lv + '</b><span>เลเวล</span></div><div class="st"><b>' + st.xp + '</b><span>XP</span></div><div class="st"><b>' + st.mOk + '/' + PQ.missionTotal() + '</b><span>ภารกิจถูก</span></div><div class="st"><b>' + st.pN + '</b><span>ฝึกแล้ว</span></div></div>' +
+    '<p>ฉายา: <b>' + st.title + '</b></p><div class="next" style="display:flex;gap:10px;flex-wrap:wrap"><a class="sbtn" style="display:inline-grid;place-items:center;text-decoration:none" href="#home">กลับแผนที่</a><button class="sbtn" id="logout" type="button">ออกจากระบบ</button></div></div></div>';
+  $('#logout').addEventListener('click', async () => { if (await ask('ออกจากระบบ?', 'งานที่ส่งแล้วยังอยู่ครบ', 'ออกจากระบบ')) { await flushPractice(); store.set('me', null); me = null; location.hash = 'home'; boot(); } });
+}
+
+function route() {
+  cleanup.forEach(f => { try { f && f(); } catch (e) {} }); cleanup = [];
+  if (!me) return;
+  const h = (location.hash || '#home').slice(1);
+  let m, sect = 'home';
+  if ((m = h.match(/^ch(\d+)$/)) && chap(+m[1]) && chap(+m[1]).open) { vChapter(+m[1]); sect = 'ch'; }
+  else if ((m = h.match(/^t(\d{2,3})(?:-(clip|lab|mission|practice))?$/)) && PQ.topic(m[1])) { vTopic(m[1], m[2]); sect = 'ch'; }
+  else if ((m = h.match(/^m(\d+)x$/)) && PQ.mission(h)) { vMission(h); sect = 'ch'; }
+  else if ((m = h.match(/^arena(\d*)$/))) { const n = +m[1] || store.get('lastCh', 8); vArena(chap(n) && chap(n).open ? n : 8); sect = 'arena'; }
+  else if (h === 'me') vMe();
+  else vHome();
+  const last = store.get('lastCh', 8); const lc = $('#navCh'); lc.href = '#ch' + last; lc.textContent = 'บทที่ ' + last;
+  $('#navAr').href = '#arena' + last;
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.s === sect));
+  window.scrollTo(0, 0); paintMe();
+}
+window.addEventListener('hashchange', route);
+$('#meBtn').addEventListener('click', () => { location.hash = 'me'; });
+
+/* ---------- เข้าสู่ระบบ ---------- */
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('#lId').value.trim(), pin = $('#lPin').value.trim(); $('#lErr').textContent = '';
+  if (!id || !pin) return;
+  if (DEMO) { me = { id, pin, name: 'นักเรียนทดลอง', room: 'ม.5/1', no: '' }; }
+  else {
+    $('#lBtn').disabled = true; $('#lBtn').textContent = 'กำลังตรวจสอบ…';
+    try { const j = await api('login', { id, pin }); me = { id, pin, name: j.student.name, room: j.student.room, no: j.student.no }; }
+    catch (err) { $('#lErr').textContent = /PIN|ไม่พบ/.test(err.message) ? err.message : 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'; $('#lBtn').disabled = false; $('#lBtn').textContent = 'เข้าสู่ภารกิจ'; return; }
+  }
+  store.set('me', me); boot();
+});
+async function boot() {
+  if (!me) { $('#vLogin').classList.remove('hide'); $('#nav').classList.add('hide'); app.innerHTML = ''; if (DEMO) $('#lDemo').classList.remove('hide'); $('#lBtn').disabled = false; $('#lBtn').textContent = 'เข้าสู่ภารกิจ'; return; }
+  $('#vLogin').classList.add('hide'); $('#nav').classList.remove('hide');
+  local = store.get('local_' + me.id, { read: {}, sims: {} });
+  await loadProgress(); flushQueue(); route();
+}
+boot();
+}
+</script>
+</body>
+</html>

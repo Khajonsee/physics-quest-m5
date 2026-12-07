@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHYSICS QUEST ม.5 หน้าครู</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: สมุดบันทึกคะแนนของครู ชัด อ่านเร็ว
+   IDEA: ตารางคะแนนประจำห้องที่มีแถบสีบทที่ 8
+   PICTURE: ตารางคะแนนเป็นตัวหลักของหน้า
+   COLOUR: พื้นขาว หมึกกรมท่า สีบท 8 ฟ้าน้ำทะเล แดงสำหรับคะแนนต่ำ
+   TYPE: Prompt หัวเรื่อง, Sarabun เนื้อหา */
+:root{color-scheme:light;--bg:#F5F7FB;--ink:#17213A;--mute:#5B6680;--line:#E3E8F0;--c:#0E8FA0;--c2:#18B6C6;--bad:#E11D48;--ok:#16A34A;--hl:#FFE76A;--sh:0 6px 22px -12px rgba(23,33,58,.35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Prompt,Sarabun,sans-serif;line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.hide{display:none!important}
+sub,sup{line-height:0}.ov{text-decoration:overline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff}
+.top .wrap{padding-top:20px;padding-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+.top p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0}
+.tab{border:0;background:#fff;border-radius:999px;padding:9px 16px;min-height:42px;font:600 15px Prompt,Sarabun,sans-serif;cursor:pointer;box-shadow:0 1px 0 var(--line)}
+.tab.on{background:var(--ink);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar select,.bar input{padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;min-height:44px;font-size:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 15px Prompt,Sarabun,sans-serif;cursor:pointer}
+.btn.pri{background:var(--c);border-color:var(--c);color:#fff}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid #9ADFE6;outline-offset:2px}
+.card{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+th{font:600 14px Prompt,Sarabun,sans-serif;background:#F1F5F9;position:sticky;top:0}
+td.n,th.n{text-align:right}
+.low{color:var(--bad);font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-bottom:14px}
+.kpi div{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.kpi b{display:block;font:800 26px Prompt,Sarabun,sans-serif;color:var(--c)}
+.kpi span{font-size:14px;color:var(--mute)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:14px}
+.gc h4{font-size:17px}.gc .meta{color:var(--mute);font-size:14px}
+.gq{background:#F7F9FC;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.gimg{width:100%;min-height:160px;border-radius:12px;background:#EEF2F8;display:grid;place-items:center;color:var(--mute);overflow:hidden}
+.gimg img{width:100%;display:block}
+.rub{display:grid;gap:4px;margin:10px 0}
+.rub label{display:flex;gap:8px;align-items:center;min-height:36px}
+.rub input{width:20px;height:20px;accent-color:var(--c)}
+textarea{width:100%;min-height:70px;border-radius:10px;border:1.5px solid var(--line);padding:8px 10px;font-size:16px}
+.tag{font:600 12px Prompt,Sarabun,sans-serif;border-radius:99px;padding:2px 9px;background:#EEF2F8}
+.tag.ok{background:#E9F8EE;color:var(--ok)}.tag.no{background:#FDECEF;color:var(--bad)}.tag.done{background:#F0E9FF;color:#6D28D9}
+.meter{height:8px;border-radius:99px;background:#EEF2F8;overflow:hidden;min-width:90px}.meter i{display:block;height:100%;background:var(--c)}
+.meter.lo i{background:var(--bad)}
+.login{max-width:420px;margin:40px auto}
+.login input{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:17px;margin:8px 0 12px}
+.demo{background:#FFF8D6;border-radius:12px;padding:10px 12px;color:#6B5600;font-size:14px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:70;font:500 15px Prompt,Sarabun,sans-serif}
+.foot{color:var(--mute);font-size:14px;padding:30px 0}
+</style>
+<header class="top"><div class="wrap"><div><h1>PHYSICS QUEST ม.5 · หน้าครู</h1><p id="sub">ครูขจรศรี สุทธสังข์ · โรงเรียนลองวิทยา</p></div><a href="index.html" style="color:#fff">ไปหน้านักเรียน</a></div></header>
+
+<div class="wrap">
+  <form class="card login hide" id="lg"><h2>เข้าสู่หน้าครู</h2><div class="demo hide" id="lgDemo">โหมดทดลอง: แสดงข้อมูลนักเรียนตัวอย่าง (สมมติ) ใส่รหัสอะไรก็ได้</div><input type="password" id="pw" placeholder="รหัสผ่านครู" autocomplete="current-password" required><button class="btn pri" type="submit" style="width:100%">เข้าสู่ระบบ</button><p class="err" id="lgErr" style="color:var(--bad)"></p></form>
+  <div id="main" class="hide">
+    <div class="tabs" role="tablist"><button class="tab on" data-k="score" type="button">ภาพรวมคะแนน</button><button class="tab" data-k="grade" type="button">ตรวจวิธีทำ</button><button class="tab" data-k="item" type="button">วิเคราะห์รายข้อ</button><button class="tab" data-k="prac" type="button">สนามฝึก</button><button class="btn" id="reload" type="button" style="margin-left:auto">โหลดข้อมูลใหม่</button></div>
+    <div class="demo hide" id="demoNote">ข้อมูลในหน้านี้เป็นตัวอย่างสมมติ เมื่อใส่ URL ของ Apps Script แล้วจะเป็นข้อมูลจริงจาก Google Sheet</div>
+    <div class="bar"><label>บท <select id="chap"></select></label><label>ห้อง <select id="room"></select></label></div>
+    <div id="view"></div>
+  </div>
+  <p class="foot">พัฒนาโดย ครูขจรศรี สุทธสังข์ กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี โรงเรียนลองวิทยา อำเภอลอง จังหวัดแพร่</p>
+</div>
+
+<script src="course.js"></script>
+<script src="ch9.js"></script>
+<script src="ch10.js"></script>
+<script src="ch11.js"></script>
+<script src="ch12.js"></script>
+<script src="ch13.js"></script>
+<script src="ch14.js"></script>
+<script>
+{
+/* ===== วาง URL ของ Apps Script (ตัวเดียวกับหน้านักเรียน) ===== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwTcyH9n8ENxisunMvQsgap2j_9GeHLCbngBaCxpKkAm0SwxwimXTw-Q4Dm3eP4fVyI/exec';
+/* ============================================================ */
+const DEMO = !API_URL;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let pw = '', D = { students: [], subs: [], prac: [] }, tab = 'score', room = 'all', gradeFilter = 'pending', chN = 8;
+const MS = () => PQ.MISSIONS.filter(m => m.ch === chN);
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
+async function api(action, data) {
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, pw }, data)) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error'); return j;
+}
+
+/* ข้อมูลตัวอย่าง (สมมติ) สำหรับโหมดทดลอง */
+function demoData() {
+  const names = ['ณัฐวุฒิ ใจดี', 'กมลชนก ศรีสุข', 'ธนกร แก้วมา', 'พิมพ์ชนก วงศ์ใหญ่', 'ภูมิพัฒน์ อินทร์แก้ว', 'ปวีณา ทองดี', 'ศุภกร มณีวงศ์', 'อริสา คำปัน', 'จิรายุ สมบูรณ์', 'ชนิดา ยาวิละ', 'วรเมธ ปัญญา', 'สุชานันท์ ดวงแก้ว'];
+  const r = PQ.rng(7); const students = names.map((n, i) => ({ id: String(30101 + i), name: n, room: i < 6 ? 'ม.5/1' : 'ม.5/2', no: String(i % 6 + 1) }));
+  const subs = [], prac = [];
+  students.forEach((s, si) => {
+    const skill = 0.45 + r.u() * 0.5;
+    PQ.MISSIONS.forEach(m => {
+      const mi = PQ.MISSIONS.filter(x => x.ch === m.ch).indexOf(m);
+      if (mi > (m.ch === 8 ? 1 : 0) + (si % 4)) return;
+      PQ.buildMission(m.id, s.id).forEach(q => {
+        const ok = r.u() < skill; const ans = q.type === 'mcq' ? String(ok ? q.c : (q.c + 1) % 4) : String(+(q.a * (ok ? 1 : 1.3)).toPrecision(3));
+        subs.push({ time: '2026-12-0' + (1 + mi), id: s.id, setId: m.id, qid: q.qid, answer: ans, correct: ok, fileId: q.photo ? 'demo' : '', rub: q.photo && r.u() < 0.4 ? String(r.int(2, 4)) : '', fb: '' });
+      });
+    });
+    PQ.TOPICS.forEach(t => { const n = r.int(0, 60); prac.push({ id: s.id, topic: t.id, n, ok: Math.round(n * skill), best: r.int(0, 14) }); });
+  });
+  return { students, subs, prac };
+}
+const demoImg = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380"><rect width="600" height="380" fill="#FFFDF5"/><g font-family="sans-serif" font-size="26" fill="#1E3A8A"><text x="30" y="60">กำหนด m = 0.5 kg , T = 1.2 s</text><text x="30" y="120">k = 4π²m / T²</text><text x="30" y="180">k = 4(3.14)²(0.5) / (1.2)²</text><text x="30" y="240">k = 13.7 N/m</text></g><text x="30" y="330" font-size="18" fill="#94A3B8" font-family="sans-serif">รูปตัวอย่างในโหมดทดลอง</text></svg>');
+
+async function load() {
+  if (DEMO) { D = demoData(); }
+  else { const j = await api('teacher', {}); D = { students: j.students, subs: j.subs, prac: j.prac }; }
+  const rooms = [...new Set(D.students.map(s => s.room))].sort();
+  $('#room').innerHTML = '<option value="all">ทุกห้อง</option>' + rooms.map(r => '<option>' + esc(r) + '</option>').join('');
+  $('#room').value = rooms.includes(room) ? room : 'all'; room = $('#room').value;
+  render();
+}
+const stu = () => D.students.filter(s => room === 'all' || s.room === room).sort((a, b) => (a.room + String(a.no).padStart(3, '0')).localeCompare(b.room + String(b.no).padStart(3, '0')));
+const subOf = (id, qid) => D.subs.find(x => String(x.id) === String(id) && x.qid === qid);
+const isOk = x => x && (x.correct === true || x.correct === 'TRUE' || x.correct === 'true');
+
+function render() {
+  const c = PQ.CHAPTERS.find(x => x.n === chN); document.documentElement.style.setProperty('--c', c.c); document.documentElement.style.setProperty('--c2', c.c2); $('#sub').textContent = 'บทที่ ' + chN + ' ' + c.title + ' · ครูขจรศรี สุทธสังข์ · โรงเรียนลองวิทยา';
+  document.querySelectorAll('.tab[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === tab));
+  ({ score: vScore, grade: vGrade, item: vItem, prac: vPrac })[tab]();
+}
+function vScore() {
+  const S = stu();
+  const rows = S.map(s => {
+    const per = MS().map(m => { let ok = 0, d = 0; m.q.forEach((_, i) => { const x = subOf(s.id, m.id + '-' + (i + 1)); if (x) { d++; if (isOk(x)) ok++; } }); return { ok, d, n: m.q.length }; });
+    const tot = per.reduce((a, p) => a + p.ok, 0);
+    const rubs = D.subs.filter(x => String(x.id) === String(s.id) && x.rub !== '' && x.rub != null && (PQ.mission(x.setId) || {}).ch === chN).map(x => +x.rub);
+    return { s, per, tot, pct: Math.round(100 * tot / PQ.missionTotal(chN)), rub: rubs.length ? (rubs.reduce((a, b) => a + b, 0) / rubs.length).toFixed(1) : '—' };
+  });
+  const avg = rows.length ? Math.round(rows.reduce((a, r) => a + r.pct, 0) / rows.length) : 0;
+  const pending = D.subs.filter(x => x.fileId && (x.rub === '' || x.rub == null) && (PQ.mission(x.setId) || {}).ch === chN).length;
+  $('#view').innerHTML = '<div class="kpi"><div><b>' + S.length + '</b><span>นักเรียน</span></div><div><b>' + avg + '%</b><span>คะแนนภารกิจเฉลี่ย</span></div><div><b>' + pending + '</b><span>รูปวิธีทำรอตรวจ</span></div><div><b>' + D.prac.filter(p => PQ.chOf(String(p.topic)) === chN).reduce((a, p) => a + (+p.n || 0), 0) + '</b><span>ข้อที่ฝึกในสนามฝึก</span></div></div>' +
+    '<div class="bar"><button class="btn" id="csv" type="button">ดาวน์โหลด CSV</button><button class="btn" id="copy" type="button">คัดลอกตาราง</button><span class="hint" style="color:var(--mute);font-size:14px">ตัวเลขสีแดง = ต่ำกว่า 50% · คอลัมน์ “วิธีทำ” คือคะแนนรูบริกเฉลี่ยเต็ม 4</span></div>' +
+    '<div class="card scroll"><table><thead><tr><th>ห้อง</th><th class="n">เลขที่</th><th>ชื่อ</th>' + MS().map(m => '<th class="n">' + (/x$/.test(m.id) ? 'ท้ายบท' : PQ.topic(m.t).no) + '</th>').join('') + '<th class="n">รวม ' + PQ.missionTotal(chN) + '</th><th class="n">%</th><th class="n">วิธีทำ</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td>' + esc(r.s.room) + '</td><td class="n">' + esc(r.s.no) + '</td><td>' + esc(r.s.name) + '</td>' + r.per.map(p => '<td class="n' + (p.d && p.ok / p.n < 0.5 ? ' low' : '') + '">' + (p.d ? p.ok + '/' + p.n : '—') + '</td>').join('') + '<td class="n"><b>' + r.tot + '</b></td><td class="n' + (r.pct < 50 ? ' low' : '') + '">' + r.pct + '</td><td class="n">' + r.rub + '</td></tr>').join('') +
+    '</tbody></table></div>';
+  const csvText = () => ['ห้อง,เลขที่,เลขประจำตัว,ชื่อ,' + MS().map(m => m.id).join(',') + ',รวม,%,วิธีทำเฉลี่ย'].concat(rows.map(r => [r.s.room, r.s.no, r.s.id, r.s.name].concat(r.per.map(p => p.ok), [r.tot, r.pct, r.rub]).map(v => '"' + String(v).replace(/"/g, '""') + '"').join(','))).join('\n');
+  $('#csv').addEventListener('click', () => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csvText()], { type: 'text/csv' })); a.download = 'PhysicsQuest-m5-ch' + chN + '-' + (room === 'all' ? 'ทุกห้อง' : room.replace('/', '-')) + '.csv'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { toast('ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน'); } });
+  $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(csvText().replace(/"/g, '').replace(/,/g, '\t')); toast('คัดลอกแล้ว วางใน Excel หรือ Google Sheet ได้เลย'); } catch (e) { toast('คัดลอกไม่ได้'); } });
+}
+function qOf(x) { const m = PQ.mission(x.setId); if (!m) return null; const n = +x.qid.split('-')[1]; return PQ.buildMission(x.setId, x.id)[n - 1]; }
+function vGrade() {
+  const ids = new Set(stu().map(s => String(s.id)));
+  let list = D.subs.filter(x => x.fileId && ids.has(String(x.id)) && (PQ.mission(x.setId) || {}).ch === chN);
+  if (gradeFilter === 'pending') list = list.filter(x => x.rub === '' || x.rub == null);
+  $('#view').innerHTML = '<div class="bar"><label>แสดง <select id="gf"><option value="pending">รอตรวจ</option><option value="all">ทั้งหมด</option></select></label><span style="color:var(--mute);font-size:14px">' + list.length + ' รายการ · รูบริก 4 ข้อ ข้อละ 1 คะแนน</span></div><div class="gl" id="gl"></div>';
+  $('#gf').value = gradeFilter; $('#gf').addEventListener('change', e => { gradeFilter = e.target.value; vGrade(); });
+  const gl = $('#gl');
+  if (!list.length) { gl.innerHTML = '<div class="card">ไม่มีรูปที่รอตรวจในห้องนี้</div>'; return; }
+  list.slice(0, 40).forEach(x => {
+    const s = D.students.find(y => String(y.id) === String(x.id)) || { name: x.id, room: '' }; const q = qOf(x);
+    const rubs = ['เขียนสิ่งที่โจทย์กำหนดและสิ่งที่ถาม', 'เลือกสูตรถูกต้อง', 'แทนค่าและคำนวณถูกต้อง', 'คำตอบถูกต้องพร้อมหน่วย'];
+    const c = document.createElement('div'); c.className = 'card gc';
+    c.innerHTML = '<h4>' + esc(s.name) + ' <span class="meta">' + esc(s.room) + ' · ' + esc(x.qid) + '</span></h4><div class="gq">' + (q ? q.q : '') + '<br>ตอบ: <b>' + esc(q && q.type === 'mcq' ? ['ก', 'ข', 'ค', 'ง'][+x.answer] : x.answer) + ' ' + (q ? q.u || '' : '') + '</b> <span class="tag ' + (isOk(x) ? 'ok">ถูก' : 'no">ไม่ถูก') + '</span> ' + (q && q.type === 'num' ? '<span class="meta">เฉลย ' + PQ.fmt(q.a) + ' ' + q.u + '</span>' : '') + '</div>' +
+      '<div class="gimg">กำลังโหลดรูป…</div><div class="rub">' + rubs.map((r, i) => '<label><input type="checkbox" data-i="' + i + '">' + r + '</label>').join('') + '</div><textarea placeholder="คำแนะนำถึงนักเรียน (ถ้ามี)"></textarea><div class="bar" style="margin-top:8px"><button class="btn pri" type="button">บันทึกคะแนน</button>' + (x.rub !== '' && x.rub != null ? '<span class="tag done">ตรวจแล้ว ' + esc(x.rub) + '/4</span>' : '') + '</div>';
+    gl.appendChild(c);
+    if (x.rub !== '' && x.rub != null) { const k = +x.rub; c.querySelectorAll('.rub input').forEach((b, i) => { b.checked = i < k; }); c.querySelector('textarea').value = x.fb || ''; }
+    const gi = c.querySelector('.gimg');
+    (DEMO ? Promise.resolve({ data: demoImg }) : api('photo', { fileId: x.fileId })).then(j => { gi.innerHTML = ''; const im = new Image(); im.alt = 'รูปวิธีทำของ ' + s.name; im.src = j.data; gi.appendChild(im); }).catch(() => { gi.textContent = 'โหลดรูปไม่ได้'; });
+    c.querySelector('.btn.pri').addEventListener('click', async () => {
+      const rub = [...c.querySelectorAll('.rub input')].filter(b => b.checked).length, fb = c.querySelector('textarea').value.trim();
+      try { if (!DEMO) await api('grade', { id: x.id, qid: x.qid, rub, fb }); x.rub = String(rub); x.fb = fb; toast('บันทึกแล้ว ' + rub + '/4'); vGrade(); } catch (e) { toast('บันทึกไม่ได้: ' + e.message); }
+    });
+  });
+}
+function vItem() {
+  const ids = new Set(stu().map(s => String(s.id)));
+  const rows = [];
+  MS().forEach(m => m.q.forEach((it, i) => {
+    const qid = m.id + '-' + (i + 1); const xs = D.subs.filter(x => x.qid === qid && ids.has(String(x.id)));
+    const ok = xs.filter(isOk).length; rows.push({ qid, title: m.title, name: PQ.GENS[it.g].name, n: xs.length, pct: xs.length ? Math.round(100 * ok / xs.length) : null });
+  }));
+  const hard = rows.filter(r => r.pct != null).sort((a, b) => a.pct - b.pct).slice(0, 5);
+  $('#view').innerHTML = (hard.length ? '<div class="card" style="margin-bottom:14px"><h3 style="font-size:18px;margin-bottom:6px">5 ข้อที่ห้องนี้ผิดมากที่สุด ควรทบทวนในคาบถัดไป</h3>' + hard.map(r => '<div>' + r.qid + ' · ' + r.name + ' — ถูก <b class="' + (r.pct < 50 ? 'low' : '') + '">' + r.pct + '%</b></div>').join('') + '</div>' : '') +
+    '<div class="card scroll"><table><thead><tr><th>ข้อ</th><th>ชุด</th><th>เรื่อง</th><th class="n">ส่งแล้ว</th><th>ตอบถูก</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td>' + r.qid + '</td><td>' + esc(r.title) + '</td><td>' + esc(r.name) + '</td><td class="n">' + r.n + '</td><td>' + (r.pct == null ? '—' : '<div style="display:flex;gap:8px;align-items:center"><div class="meter' + (r.pct < 50 ? ' lo' : '') + '"><i style="width:' + r.pct + '%"></i></div><span class="' + (r.pct < 50 ? 'low' : '') + '">' + r.pct + '%</span></div>') + '</td></tr>').join('') + '</tbody></table></div>';
+}
+function vPrac() {
+  const S = stu();
+  $('#view').innerHTML = '<div class="card scroll"><table><thead><tr><th>ห้อง</th><th class="n">เลขที่</th><th>ชื่อ</th>' + PQ.TOPICS.filter(t => t.ch === chN).map(t => '<th class="n">' + t.no + ' (ข้อ · %ถูก)</th>').join('') + '<th class="n">รวม</th><th class="n">ถูกติดกันสูงสุด</th></tr></thead><tbody>' +
+    S.map(s => { let N = 0, best = 0; const cells = PQ.TOPICS.filter(t => t.ch === chN).map(t => { const p = D.prac.find(x => String(x.id) === String(s.id) && String(x.topic) === t.id); if (!p || !+p.n) return '<td class="n">—</td>'; N += +p.n; best = Math.max(best, +p.best || 0); const pc = Math.round(100 * p.ok / p.n); return '<td class="n">' + p.n + ' · <span class="' + (pc < 50 ? 'low' : '') + '">' + pc + '%</span></td>'; }).join(''); return '<tr><td>' + esc(s.room) + '</td><td class="n">' + esc(s.no) + '</td><td>' + esc(s.name) + '</td>' + cells + '<td class="n"><b>' + N + '</b></td><td class="n">' + best + '</td></tr>'; }).join('') +
+    '</tbody></table></div><p style="color:var(--mute);font-size:14px">สนามฝึกไม่นับเป็นคะแนน ใช้ดูความขยันและหัวข้อที่นักเรียนยังพลาดบ่อย</p>';
+}
+
+document.querySelectorAll('.tab[data-k]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.k; render(); }));
+$('#room').addEventListener('change', e => { room = e.target.value; render(); });
+$('#chap').innerHTML = PQ.CHAPTERS.filter(c => c.open).map(c => '<option value="' + c.n + '">บทที่ ' + c.n + ' ' + c.title + '</option>').join('');
+$('#chap').addEventListener('change', e => { chN = +e.target.value; render(); });
+$('#reload').addEventListener('click', () => load().then(() => toast('โหลดแล้ว')).catch(e => toast(e.message)));
+$('#lg').addEventListener('submit', async e => {
+  e.preventDefault(); pw = $('#pw').value;
+  try { await load(); try { sessionStorage.setItem('pq5_pw', pw); } catch (er) {} $('#lg').classList.add('hide'); $('#main').classList.remove('hide'); }
+  catch (er) { $('#lgErr').textContent = /รหัส/.test(er.message) ? er.message : 'เชื่อมต่อไม่ได้: ' + er.message; }
+});
+if (DEMO) { $('#lgDemo').classList.remove('hide'); $('#demoNote').classList.remove('hide'); }
+try { pw = sessionStorage.getItem('pq5_pw') || ''; } catch (e) {}
+if (pw || DEMO) load().then(() => { $('#main').classList.remove('hide'); }).catch(() => $('#lg').classList.remove('hide'));
+else $('#lg').classList.remove('hide');
+}
+</script>
+</body>
+</html>
